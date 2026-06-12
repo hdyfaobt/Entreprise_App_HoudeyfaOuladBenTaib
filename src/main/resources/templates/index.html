@@ -13,7 +13,7 @@
     <h2 class="text-xl font-semibold text-gray-800 mb-3">Komende evenementen</h2>
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="w-full text-left">
-            <thead class="bg-cyan-700 text-white text-sm uppercase">
+            <thead class="bg-brand-700 text-white text-sm uppercase">
             <tr>
                 <th class="px-6 py-3">Titel</th>
                 <th class="px-6 py-3">Organisatie</th>
@@ -22,14 +22,14 @@
             </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-            <tr th:each="event : ${upcomingEvents}" class="hover:bg-cyan-50">
+            <tr th:each="event : ${upcomingEvents}" class="hover:bg-brand-50">
                 <td class="px-6 py-4 font-medium text-gray-800" th:text="${event.title}">Titel</td>
                 <td class="px-6 py-4 text-gray-600" th:text="${event.organisation}">Organisatie</td>
                 <td class="px-6 py-4 text-gray-600"
                     th:text="${#temporals.format(event.dateTime, 'EEEE dd/MM/yyyy HH:mm')}">vrijdag 01/01/2026 10:00</td>
                 <td class="px-6 py-4">
                     <a th:href="@{/events/{id}(id=${event.id})}"
-                       class="text-cyan-700 font-medium hover:underline">Details</a>
+                       class="text-brand-700 font-medium hover:underline">Details</a>
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(upcomingEvents)}">
@@ -63,7 +63,7 @@
                     th:text="${#temporals.format(event.dateTime, 'EEEE dd/MM/yyyy HH:mm')}">vrijdag 01/01/2026 10:00</td>
                 <td class="px-6 py-4">
                     <a th:href="@{/events/{id}(id=${event.id})}"
-                       class="text-cyan-700 font-medium hover:underline">Details</a>
+                       class="text-brand-700 font-medium hover:underline">Details</a>
                 </td>
             </tr>
             </tbody>
@@ -72,7 +72,7 @@
 
     <div class="mt-6">
         <a th:href="@{/events/new}"
-           class="inline-block bg-cyan-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-cyan-800">
+           class="inline-block bg-brand-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-brand-800">
             Nieuw evenement toevoegen
         </a>
     </div>
