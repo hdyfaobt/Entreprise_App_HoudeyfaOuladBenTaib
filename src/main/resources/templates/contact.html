@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: siteHead('Contact')}"></head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow max-w-3xl mx-auto w-full px-4 py-10">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">Contact</h1>
+    <p class="text-gray-600 mb-8">Stuur een bericht naar onze administrators.</p>
+
+    <div th:if="${success}" class="mb-6 bg-emerald-100 border border-emerald-300 text-emerald-800 px-4 py-3 rounded-lg"
+         th:text="${success}">Succes</div>
+    <div th:if="${error}" class="mb-6 bg-red-100 border border-red-300 text-red-800 px-4 py-3 rounded-lg"
+         th:text="${error}">Fout</div>
+
+    <form th:action="@{/contact}" th:object="${contactForm}" method="post"
+          class="bg-white rounded-lg shadow p-8 space-y-6">
+
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Naam</label>
+            <input type="text" id="name" th:field="*{name}"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Jouw e-mailadres</label>
+            <input type="text" id="email" th:field="*{email}"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div>
+            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Onderwerp</label>
+            <input type="text" id="subject" th:field="*{subject}"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <p th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Bericht</label>
+            <textarea id="message" th:field="*{message}" rows="5"
+                      class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+            <p th:if="${#fields.hasErrors('message')}" th:errors="*{message}" class="text-red-600 text-sm mt-1"></p>
+        </div>
+
+        <button type="submit"
+                class="bg-emerald-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-emerald-800">
+            Verzenden
+        </button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
