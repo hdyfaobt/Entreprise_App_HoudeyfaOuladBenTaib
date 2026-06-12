@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: siteHead('Evenementen')}"></head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="flex-grow max-w-5xl mx-auto w-full px-4 py-10">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">Evenementen</h1>
+    <p class="text-gray-600 mb-8">De tien meest recente evenementen van onze organisatie en partners.</p>
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="w-full text-left">
+            <thead class="bg-emerald-700 text-white text-sm uppercase">
+            <tr>
+                <th class="px-6 py-3">Titel</th>
+                <th class="px-6 py-3">Organisatie</th>
+                <th class="px-6 py-3 w-32"></th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+            <tr th:each="event : ${events}" class="hover:bg-emerald-50">
+                <td class="px-6 py-4 font-medium text-gray-800" th:text="${event.title}">Titel</td>
+                <td class="px-6 py-4 text-gray-600" th:text="${event.organisation}">Organisatie</td>
+                <td class="px-6 py-4">
+                    <a th:href="@{/events/{id}(id=${event.id})}"
+                       class="text-emerald-700 font-medium hover:underline">Details</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(events)}">
+                <td colspan="3" class="px-6 py-8 text-center text-gray-500">
+                    Er zijn nog geen evenementen.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-6">
+        <a th:href="@{/events/new}"
+           class="inline-block bg-emerald-700 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-emerald-800">
+            Nieuw evenement toevoegen
+        </a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
