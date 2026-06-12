@@ -26,7 +26,7 @@
                 <td class="px-6 py-4 font-medium text-gray-800" th:text="${event.title}">Titel</td>
                 <td class="px-6 py-4 text-gray-600" th:text="${event.organisation}">Organisatie</td>
                 <td class="px-6 py-4 text-gray-600"
-                    th:text="${#temporals.format(event.dateTime, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                    th:text="${#temporals.format(event.dateTime, 'EEEE dd/MM/yyyy HH:mm')}">vrijdag 01/01/2026 10:00</td>
                 <td class="px-6 py-4">
                     <a th:href="@{/events/{id}(id=${event.id})}"
                        class="text-emerald-700 font-medium hover:underline">Details</a>
@@ -60,7 +60,7 @@
                 <td class="px-6 py-4 font-medium" th:text="${event.title}">Titel</td>
                 <td class="px-6 py-4" th:text="${event.organisation}">Organisatie</td>
                 <td class="px-6 py-4"
-                    th:text="${#temporals.format(event.dateTime, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                    th:text="${#temporals.format(event.dateTime, 'EEEE dd/MM/yyyy HH:mm')}">vrijdag 01/01/2026 10:00</td>
                 <td class="px-6 py-4">
                     <a th:href="@{/events/{id}(id=${event.id})}"
                        class="text-emerald-700 font-medium hover:underline">Details</a>
