@@ -5,22 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${title} + ' | We Are 1070 vzw'">We Are 1070 vzw</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50:  '#F8F2FB',
+                            100: '#EDDFF5',
+                            200: '#DABFEA',
+                            300: '#C49ADC',
+                            500: '#8F50B4',
+                            600: '#7B3FA0',
+                            700: '#6A3389',
+                            800: '#552770',
+                            900: '#421C58'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
 </head>
 <body>
 
 <!-- Shared navigation: fixed sidebar on the left with NGO name (link to index), list, New, About, Contact -->
-<nav th:fragment="navbar" class="fixed top-0 left-0 h-screen w-60 z-40 bg-cyan-700 text-white shadow-xl flex flex-col">
-    <a th:href="@{/}" class="block text-xl font-bold tracking-tight hover:text-cyan-200 px-6 py-6 border-b border-cyan-600">
-        We Are 1070 vzw
+<nav th:fragment="navbar" class="fixed top-0 left-0 h-screen w-60 z-40 bg-brand-700 text-white shadow-xl flex flex-col">
+    <a th:href="@{/}" class="flex flex-col items-center gap-3 text-xl font-bold tracking-tight hover:text-brand-200 px-6 py-6 border-b border-brand-600 text-center">
+        <img th:src="@{/images/logo.svg}" src="/images/logo.svg" alt="Logo We Are 1070 vzw"
+             class="h-[5cm] w-[5cm] rounded-full object-cover bg-white">
+        <span>We Are 1070 vzw</span>
     </a>
     <div class="flex flex-col gap-2 p-4 text-sm font-medium">
-        <a th:href="@{/}"
-           class="bg-white text-cyan-700 px-4 py-2 rounded-lg font-semibold hover:bg-cyan-100 text-center">
-            Evenementenlijst
-        </a>
-        <a th:href="@{/events/new}" class="px-4 py-2 rounded-lg hover:bg-cyan-600">Nieuw evenement</a>
-        <a th:href="@{/about}" class="px-4 py-2 rounded-lg hover:bg-cyan-600">Over ons</a>
-        <a th:href="@{/contact}" class="px-4 py-2 rounded-lg hover:bg-cyan-600">Contact</a>
+        <a th:href="@{/}" class="px-4 py-2 rounded-lg hover:bg-brand-600">Evenementenlijst</a>
+        <a th:href="@{/events/new}" class="px-4 py-2 rounded-lg hover:bg-brand-600">Nieuw evenement</a>
+        <a th:href="@{/about}" class="px-4 py-2 rounded-lg hover:bg-brand-600">Over ons</a>
+        <a th:href="@{/contact}" class="px-4 py-2 rounded-lg hover:bg-brand-600">Contact</a>
     </div>
 
     <!-- Floating clock: current date and time, top right, updates every second -->
