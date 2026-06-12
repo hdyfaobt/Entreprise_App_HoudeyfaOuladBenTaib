@@ -1,5 +1,12 @@
 # Enterprise Apps Houdeyfa.OuladBenTaib
 
+| | |
+|---|---|
+| **Auteur** | Houdeyfa Oulad Ben Taib |
+| **Opleiding** | Erasmushogeschool Brussel |
+| **Vak** | Enterprise Apps |
+| **Academiejaar** | 2025–2026 |
+
 Werkend prototype van de vernieuwde website voor een Anderlechtse NGO ("Samen Anderlecht vzw") die zich inzet voor gemeenschapsbouwen en hulp aan mensen die het minder breed hebben.
 
 ## Overzicht van de applicatie
@@ -59,6 +66,14 @@ Bij het opstarten vult `DataSeeder` de database met enkele locaties en voorbeeld
 - Tailwind CSS documentatie: https://tailwindcss.com/docs
 - H2 Database documentatie: https://www.h2database.com/html/main.html
 
+## Gebruik van AI (geschiedenis chats)
+
+Tijdens dit project werd **Claude AI** gebruikt voor:
+
+- uitleg krijgen bij foutmeldingen (o.a. een Thymeleaf `TemplateProcessingException` doordat de fragmentnaam `head` botste met de HTML-tag `<head>`);
+- hulp bij de layout van de pagina's (Tailwind CSS klassen en gedeelde fragments voor menu en footer);
+- commentaar toevoegen doorheen de code zodat de structuur en de werking van elk onderdeel duidelijk blijven.
+
 ## Manual: project uitvoeren
 
 ### Vereisten
@@ -70,10 +85,10 @@ Bij het opstarten vult `DataSeeder` de database met enkele locaties en voorbeeld
 
 1. Clone de repository en open de map:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/hdyfaobt/Entreprise_App_HoudeyfaOuladBenTaib.git
    cd Entreprise_App_HoudeyfaOuladBenTaib
    ```
-2. (Optioneel, voor het contactformulier) Maak een gratis account op https://mailtrap.io, ga naar *Email Testing > Inboxes > SMTP Settings* en vul je eigen credentials in in `src/main/resources/application.properties`:
+2. (Optioneel, enkel voor het contactformulier) Maak een gratis account op https://mailtrap.io, ga naar *Email Testing > Inboxes > SMTP Settings* en vul je eigen credentials in in `src/main/resources/application.properties`:
    ```properties
    spring.mail.username=JOUW_MAILTRAP_USERNAME
    spring.mail.password=JOUW_MAILTRAP_PASSWORD
@@ -84,11 +99,11 @@ Bij het opstarten vult `DataSeeder` de database met enkele locaties en voorbeeld
    mvnw.cmd spring-boot:run      # Windows
    ```
    Of open het project in IntelliJ IDEA / VS Code en run `EntrepriseAppHoudeyfaOuladBenTaibApplication`.
-4. Surf naar http://localhost:8080
+4. Wacht tot je in de console `Tomcat started on port 8080` ziet en surf naar **http://localhost:8080**
 
 ### Extra
 
-- H2-console (database bekijken): http://localhost:8080/h2-console
-  - JDBC URL: `jdbc:h2:mem:ngodb`, user: `sa`, geen wachtwoord
-- De database is in-memory: bij elke herstart wordt ze opnieuw aangemaakt en gevuld met voorbeelddata.
-- Verstuurde contactberichten verschijnen in je Mailtrap-inbox (er worden geen echte mails verzonden).
+- H2-console (database bekijken): http://localhost:8080/h2-console — JDBC URL `jdbc:h2:mem:ngodb`, user `sa`, geen wachtwoord
+- De database is in-memory: bij elke herstart wordt ze opnieuw aangemaakt en gevuld met voorbeelddata
+- Verstuurde contactberichten verschijnen in je Mailtrap-inbox (er worden geen echte mails verzonden)
+- Probleem "Port 8080 already in use"? Stop de vorige instantie van de app en start opnieuw
