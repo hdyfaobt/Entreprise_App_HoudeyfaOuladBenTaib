@@ -22,15 +22,18 @@
     </div>
 
     <!-- Floating clock: current date and time, top right, updates every second -->
-    <div id="clock"
-         class="fixed top-20 right-4 z-50 bg-white text-gray-800 text-lg font-semibold px-4 py-2 rounded-lg shadow-lg border border-gray-200">
+    <div class="fixed top-20 right-5 z-50 bg-gradient-to-br from-emerald-600 to-emerald-800 text-white
+                rounded-2xl shadow-2xl ring-1 ring-emerald-900/30 px-6 py-3 text-center select-none">
+        <div id="clock-date" class="text-sm font-medium uppercase tracking-widest text-emerald-100"></div>
+        <div id="clock-time" class="text-3xl font-bold tabular-nums leading-tight"></div>
     </div>
     <script>
         function updateClock() {
             const now = new Date();
-            const date = now.toLocaleDateString('nl-BE', {day: '2-digit', month: '2-digit', year: 'numeric'});
-            const time = now.toLocaleTimeString('nl-BE', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-            document.getElementById('clock').textContent = date + ' ' + time;
+            document.getElementById('clock-date').textContent =
+                now.toLocaleDateString('nl-BE', {weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'});
+            document.getElementById('clock-time').textContent =
+                now.toLocaleTimeString('nl-BE', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
         }
         updateClock();
         setInterval(updateClock, 1000);
