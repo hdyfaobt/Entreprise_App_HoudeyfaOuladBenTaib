@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 @Controller
@@ -26,10 +29,15 @@ public class EventController {
         this.locationRepository = locationRepository;
     }
 
-    /** Index: table with the ten latest events (title + organisation). */
+    /** Index: the ten latest events, split into upcoming and past (collapsible). */
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("events", eventRepository.findTop10ByOrderByDateTimeDesc());
+        List<Event> latest = eventRepository.findTop10ByOrderByDateTimeDesc();
+        LocalDateTime now = LocalDateTime.now();
+        model.addAttribute("upcomingEvents",
+                latest.stream().filter(e -> !e.getDateTime().isBefore(now)).toList());
+        model.addAttribute("pastEvents",
+                latest.stream().filter(e -> e.getDateTime().isBefore(now)).toList());
         return "index";
     }
 

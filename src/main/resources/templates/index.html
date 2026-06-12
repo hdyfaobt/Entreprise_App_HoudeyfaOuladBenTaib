@@ -9,32 +9,66 @@
     <h1 class="text-3xl font-bold text-gray-800 mb-2">Evenementen</h1>
     <p class="text-gray-600 mb-8">De tien meest recente evenementen van onze organisatie en partners.</p>
 
+    <!-- Upcoming events: title, organisation, reservation date/time, details link -->
+    <h2 class="text-xl font-semibold text-gray-800 mb-3">Komende evenementen</h2>
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <table class="w-full text-left">
             <thead class="bg-emerald-700 text-white text-sm uppercase">
             <tr>
                 <th class="px-6 py-3">Titel</th>
                 <th class="px-6 py-3">Organisatie</th>
+                <th class="px-6 py-3">Zaal gereserveerd op</th>
                 <th class="px-6 py-3 w-32"></th>
             </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-            <tr th:each="event : ${events}" class="hover:bg-emerald-50">
+            <tr th:each="event : ${upcomingEvents}" class="hover:bg-emerald-50">
                 <td class="px-6 py-4 font-medium text-gray-800" th:text="${event.title}">Titel</td>
                 <td class="px-6 py-4 text-gray-600" th:text="${event.organisation}">Organisatie</td>
+                <td class="px-6 py-4 text-gray-600"
+                    th:text="${#temporals.format(event.dateTime, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
                 <td class="px-6 py-4">
                     <a th:href="@{/events/{id}(id=${event.id})}"
                        class="text-emerald-700 font-medium hover:underline">Details</a>
                 </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(events)}">
-                <td colspan="3" class="px-6 py-8 text-center text-gray-500">
-                    Er zijn nog geen evenementen.
+            <tr th:if="${#lists.isEmpty(upcomingEvents)}">
+                <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                    Er zijn geen komende evenementen.
                 </td>
             </tr>
             </tbody>
         </table>
     </div>
+
+    <!-- Past events: collapsible panel -->
+    <details class="mt-6 bg-white rounded-lg shadow overflow-hidden" th:if="${!#lists.isEmpty(pastEvents)}">
+        <summary class="cursor-pointer select-none px-6 py-4 font-semibold text-gray-700 hover:bg-gray-50">
+            Voorbije evenementen (<span th:text="${#lists.size(pastEvents)}">0</span>)
+        </summary>
+        <table class="w-full text-left border-t border-gray-200">
+            <thead class="bg-gray-600 text-white text-sm uppercase">
+            <tr>
+                <th class="px-6 py-3">Titel</th>
+                <th class="px-6 py-3">Organisatie</th>
+                <th class="px-6 py-3">Zaal gereserveerd op</th>
+                <th class="px-6 py-3 w-32"></th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+            <tr th:each="event : ${pastEvents}" class="hover:bg-gray-50 text-gray-500">
+                <td class="px-6 py-4 font-medium" th:text="${event.title}">Titel</td>
+                <td class="px-6 py-4" th:text="${event.organisation}">Organisatie</td>
+                <td class="px-6 py-4"
+                    th:text="${#temporals.format(event.dateTime, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                <td class="px-6 py-4">
+                    <a th:href="@{/events/{id}(id=${event.id})}"
+                       class="text-emerald-700 font-medium hover:underline">Details</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </details>
 
     <div class="mt-6">
         <a th:href="@{/events/new}"
