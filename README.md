@@ -7,7 +7,7 @@
 | **Vak** | Enterprise Apps |
 | **Academiejaar** | 2025–2026 |
 
-Werkend prototype van de vernieuwde website voor een Anderlechtse NGO ("Samen Anderlecht vzw") die zich inzet voor gemeenschapsbouwen en hulp aan mensen die het minder breed hebben.
+Werkend prototype van de vernieuwde website voor een Anderlechtse NGO ("We Are 1070 vzw") die zich inzet voor gemeenschapsbouwen en hulp aan mensen die het minder breed hebben.
 
 ## Overzicht van de applicatie
 
