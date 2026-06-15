@@ -29,15 +29,14 @@ public class EventController {
         this.locationRepository = locationRepository;
     }
 
-    /** Index: the ten latest events, split into upcoming and past (collapsible). */
+    /** Index: the 10 upcoming and 10 most recent past events. */
     @GetMapping("/")
     public String index(Model model) {
-        List<Event> latest = eventRepository.findTop10ByOrderByDateTimeDesc();
         LocalDateTime now = LocalDateTime.now();
         model.addAttribute("upcomingEvents",
-                latest.stream().filter(e -> !e.getDateTime().isBefore(now)).toList());
+                eventRepository.findTop10ByDateTimeAfterOrderByDateTimeAsc(now));
         model.addAttribute("pastEvents",
-                latest.stream().filter(e -> e.getDateTime().isBefore(now)).toList());
+                eventRepository.findTop10ByDateTimeBeforeOrderByDateTimeDesc(now));
         return "index";
     }
 
